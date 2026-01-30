@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Cuartiles y Percentiles</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .explanation {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            margin-right: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .calculator {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid #e1e1e1;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #182848;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4b6cb7;
+        }
+        
+        h3 {
+            color: #4b6cb7;
+            margin: 20px 0 10px 0;
+        }
+        
+        .definition {
+            background-color: #eef2ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4b6cb7;
+        }
+        
+        .step {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: #4b6cb7;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            text-align: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #182848;
+        }
+        
+        textarea, input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            background-color: #4b6cb7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            flex: 1;
+        }
+        
+        button:hover {
+            background-color: #3a5ca9;
+        }
+        
+        button.secondary {
+            background-color: #6c757d;
+        }
+        
+        button.secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            border-left: 4px solid #4b6cb7;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: #182848;
+        }
+        
+        .result-value {
+            font-weight: 600;
+            color: #4b6cb7;
+        }
+        
+        .calculation-steps {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border: 1px solid #e1e1e1;
+        }
+        
+        .step-explanation {
+            margin-bottom: 10px;
+            padding: 8px;
+            background-color: #f9f9f9;
+            border-radius: 3px;
+        }
+        
+        .method-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff8e1;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .highlight {
+            background-color: #e7f3ff;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #182848;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .explanation {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora de Cuartiles y Percentiles</h1>
+            <p class="subtitle">Herramienta educativa paso a paso para calcular e interpretar cuartiles y percentiles de un conjunto de datos</p>
+        </header>
+        
+        <div class="content">
+            <div class="explanation">
+                <h2>¿Qué son Cuartiles y Percentiles?</h2>
+                
+                <div class="definition">
+                    <p><strong>Cuartiles</strong> dividen un conjunto de datos ordenado en cuatro partes iguales. Los cuartiles principales son Q1 (25%), Q2 (50% o mediana) y Q3 (75%).</p>
+                    <p><strong>Percentiles</strong> dividen los datos en 100 partes iguales. El percentil P<sub>k</sub> es el valor por debajo del cual se encuentra el k% de los datos.</p>
+                </div>
+                
+                <h3>Cómo calcular cuartiles y percentiles</h3>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>Ordenar los datos</strong>
+                    <p>Primero, ordena todos los valores de menor a mayor.</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>Calcular la posición</strong>
+                    <p>Para un percentil P<sub>k</sub>, la posición se calcula como: <span class="highlight">Posición = (k/100) * (n+1)</span>, donde n es el número de datos.</p>
+                    <p>Para cuartiles: Q1=P25, Q2=P50, Q3=P75.</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>Determinar el valor</strong>
+                    <p>Si la posición es un número entero, el percentil es el valor en esa posición. Si no, interpola entre los dos valores más cercanos.</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>Interpretar los resultados</strong>
+                    <p>Q1: 25% de los datos son menores que este valor. Q2: Mediana, 50% menores. Q3: 75% de los datos son menores que este valor.</p>
+                </div>
+                
+                <div class="method-info">
+                    <h4>Método de interpolación</h4>
+                    <p>Cuando la posición del percentil no es un número entero, usamos interpolación lineal entre los dos valores más cercanos:</p>
+                    <p><strong>Valor = Valor inferior + (Parte decimal * Diferencia entre valores)</strong></p>
+                </div>
+            </div>
+            
+            <div class="calculator">
+                <h2>Calculadora</h2>
+                
+                <div class="form-group">
+                    <label for="data">Ingresa los datos (separados por comas o espacios):</label>
+                    <textarea id="data" placeholder="Ejemplo: 12, 15, 18, 22, 25, 30, 35, 40, 42, 50">12, 15, 18, 22, 25, 30, 35, 40, 42, 50</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="percentile">Percentil a calcular (1-99):</label>
+                    <input type="number" id="percentile" min="1" max="99" value="25">
+                    <p><small>Para cuartiles: Q1=25, Q2=50, Q3=75</small></p>
+                </div>
+                
+                <div class="buttons">
+                    <button id="calculateBtn">Calcular Percentil</button>
+                    <button id="calculateAllBtn" class="secondary">Calcular Todos los Cuartiles</button>
+                    <button id="clearBtn" class="secondary">Limpiar</button>
+                </div>
+                
+                <div class="results" id="resultsContainer" style="display: none;">
+                    <h3>Resultados</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Datos ordenados:</span>
+                        <span class="result-value" id="sortedData"></span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Número de datos (n):</span>
+                        <span class="result-value" id="dataCount"></span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Percentil calculado:</span>
+                        <span class="result-value" id="percentileValue"></span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Valor del percentil:</span>
+                        <span class="result-value" id="percentileResult"></span>
+                    </div>
+                    
+                    <div id="quartilesResults"></div>
+                    
+                    <div class="calculation-steps" id="stepsContainer">
+                        <h4>Pasos del cálculo:</h4>
+                        <div id="steps"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dataInput = document.getElementById('data');
+            const percentileInput = document.getElementById('percentile');
+            const calculateBtn = document.getElementById('calculateBtn');
+            const calculateAllBtn = document.getElementById('calculateAllBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const sortedDataEl = document.getElementById('sortedData');
+            const dataCountEl = document.getElementById('dataCount');
+            const percentileValueEl = document.getElementById('percentileValue');
+            const percentileResultEl = document.getElementById('percentileResult');
+            const quartilesResultsEl = document.getElementById('quartilesResults');
+            const stepsEl = document.getElementById('steps');
+            
+            // Función para parsear datos de entrada
+            function parseData(input) {
+                // Reemplazar comas por espacios y dividir
+                const dataString = input.replace(/,/g, ' ').trim();
+                if (!dataString) return [];
+                
+                // Dividir por espacios (pueden ser múltiples espacios)
+                const parts = dataString.split(/\s+/);
+                
+                // Convertir a números y filtrar valores no numéricos
+                const numbers = parts.map(part => parseFloat(part))
+                                     .filter(num => !isNaN(num));
+                
+                return numbers;
+            }
+            
+            // Función para calcular percentil
+            function calculatePercentile(data, percentile) {
+                // Ordenar datos
+                const sortedData = [...data].sort((a, b) => a - b);
+                const n = sortedData.length;
+                
+                if (n === 0) return null;
+                
+                // Calcular posición usando el método (n+1)*p
+                const position = (percentile / 100) * (n + 1);
+                
+                let result;
+                let steps = [];
+                
+                steps.push(`<div class="step-explanation"><strong>Paso 1:</strong> Datos ordenados: ${sortedData.join(', ')}</div>`);
+                steps.push(`<div class="step-explanation"><strong>Paso 2:</strong> Número de datos (n) = ${n}</div>`);
+                steps.push(`<div class="step-explanation"><strong>Paso 3:</strong> Posición del percentil P${percentile} = (${percentile}/100) * (${n} + 1) = ${position.toFixed(4)}</div>`);
+                
+                // Verificar si la posición es un número entero
+                if (Number.isInteger(position)) {
+                    // Si es entero, tomar el valor en esa posición
+                    result = sortedData[position - 1];
+                    steps.push(`<div class="step-explanation"><strong>Paso 4:</strong> La posición es un número entero (${position}), por lo que el percentil es el valor en esa posición: ${result}</div>`);
+                } else {
+                    // Si no es entero, interpolar
+                    const lowerIndex = Math.floor(position) - 1;
+                    const upperIndex = lowerIndex + 1;
+                    const lowerValue = sortedData[lowerIndex];
+                    const upperValue = sortedData[upperIndex];
+                    const fractionalPart = position - Math.floor(position);
+                    
+                    result = lowerValue + fractionalPart * (upperValue - lowerValue);
+                    
+                    steps.push(`<div class="step-explanation"><strong>Paso 4:</strong> La posición no es entera, por lo que interpolamos entre los valores en las posiciones ${lowerIndex + 1} y ${upperIndex + 1}:</div>`);
+                    steps.push(`<div class="step-explanation">Valor inferior = ${lowerValue}, Valor superior = ${upperValue}</div>`);
+                    steps.push(`<div class="step-explanation"><strong>Paso 5:</strong> Interpolación: ${lowerValue} + ${fractionalPart.toFixed(4)} × (${upperValue} - ${lowerValue}) = ${result.toFixed(4)}</div>`);
+                }
+                
+                return {
+                    sortedData,
+                    n,
+                    percentile,
+                    result,
+                    position,
+                    steps
+                };
+            }
+            
+            // Función para calcular todos los cuartiles
+            function calculateAllQuartiles(data) {
+                const quartiles = [
+                    {name: "Q1 (Primer Cuartil)", percentile: 25},
+                    {name: "Q2 (Mediana)", percentile: 50},
+                    {name: "Q3 (Tercer Cuartil)", percentile: 75}
+                ];
+                
+                const results = quartiles.map(q => {
+                    const calc = calculatePercentile(data, q.percentile);
+                    return {
+                        name: q.name,
+                        value: calc.result,
+                        percentile: q.percentile
+                    };
+                });
+                
+                return results;
+            }
+            
+            // Función para mostrar resultados
+            function showResults(calculation) {
+                sortedDataEl.textContent = calculation.sortedData.join(', ');
+                dataCountEl.textContent = calculation.n;
+                percentileValueEl.textContent = `P${calculation.percentile}`;
+                percentileResultEl.textContent = calculation.result.toFixed(4);
+                
+                // Mostrar pasos de cálculo
+                stepsEl.innerHTML = calculation.steps.join('');
+                
+                resultsContainer.style.display = 'block';
+                
+                // Limpiar resultados de cuartiles si los hay
+                quartilesResultsEl.innerHTML = '';
+            }
+            
+            // Función para mostrar todos los cuartiles
+            function showAllQuartiles(data) {
+                const quartiles = calculateAllQuartiles(data);
+                const calculation = calculatePercentile(data, 25); // Para mostrar datos ordenados
+                
+                sortedDataEl.textContent = calculation.sortedData.join(', ');
+                dataCountEl.textContent = calculation.n;
+                percentileValueEl.textContent = "Varios percentiles";
+                percentileResultEl.textContent = "Ver abajo";
+                
+                // Mostrar resultados de cuartiles
+                let quartilesHTML = '<h4>Cuartiles Calculados:</h4>';
+                
+                quartiles.forEach(q => {
+                    quartilesHTML += `
+                        <div class="result-item">
+                            <span class="result-label">${q.name} (P${q.percentile}):</span>
+                            <span class="result-value">${q.value.toFixed(4)}</span>
+                        </div>
+                    `;
+                });
+                
+                quartilesResultsEl.innerHTML = quartilesHTML;
+                
+                // Mostrar pasos para Q1 como ejemplo
+                const q1Calculation = calculatePercentile(data, 25);
+                stepsEl.innerHTML = q1Calculation.steps.join('');
+                
+                // Añadir explicación
+                stepsEl.innerHTML += `
+                    <div class="step-explanation"><strong>Nota:</strong> Se calcularon los tres cuartiles principales. Q2 coincide con la mediana (percentil 50) y Q3 con el percentil 75. El rango intercuartílico (IQR) es Q3 - Q1 = ${(quartiles[2].value - quartiles[0].value).toFixed(4)}</div>
+                `;
+                
+                resultsContainer.style.display = 'block';
+            }
+            
+            // Event listeners
+            calculateBtn.addEventListener('click', function() {
+                const data = parseData(dataInput.value);
+                const percentile = parseInt(percentileInput.value);
+                
+                if (data.length === 0) {
+                    alert("Por favor, ingresa datos válidos.");
+                    return;
+                }
+                
+                if (isNaN(percentile) || percentile < 1 || percentile > 99) {
+                    alert("Por favor, ingresa un percentil válido entre 1 y 99.");
+                    return;
+                }
+                
+                const calculation = calculatePercentile(data, percentile);
+                showResults(calculation);
+            });
+            
+            calculateAllBtn.addEventListener('click', function() {
+                const data = parseData(dataInput.value);
+                
+                if (data.length === 0) {
+                    alert("Por favor, ingresa datos válidos.");
+                    return;
+                }
+                
+                showAllQuartiles(data);
+            });
+            
+            clearBtn.addEventListener('click', function() {
+                dataInput.value = "";
+                percentileInput.value = "25";
+                resultsContainer.style.display = "none";
+            });
+            
+            // Ejemplo inicial
+            const initialData = parseData(dataInput.value);
+            const initialCalculation = calculatePercentile(initialData, 25);
+            showResults(initialCalculation);
+        });
+    </script>
+</body>
+</html>
